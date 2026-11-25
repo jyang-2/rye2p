@@ -354,7 +354,10 @@ divisible by `steps_per_frame=20` — `plane_times` refuses it outright).
 Also validate the **pairing** of ThorSync episode ↔ ThorImage folder before
 trusting any timestamps: nothing in either file names the other. Nor does
 ThorSync record a wall-clock time *anywhere* in its own files (checked
-2026-11-24: `Episode001.h5` has zero HDF5 attributes, the settings xml has
+2026-11-24: `Episode001.h5` has zero HDF5 attributes **and** zeroed HDF5
+object-header times — ThorSync writes with `track_times` off; filesystem
+birth times are unavailable over NFSv3 and would date the copy anyway; the
+settings xml has
 only hardware timing parameters, and `Global/GCtr` **resets to zero at the
 start of every episode** — a within-recording 20 MHz stopwatch, useless even
 for ordering episodes, though handy for auditing the sample clock: it
