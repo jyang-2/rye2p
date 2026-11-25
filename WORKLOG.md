@@ -23,8 +23,23 @@ Fresh sessions are cheap — this file is the handoff.
 
 ## NOW
 
-- **Active work:** `cleanup` branch — **roadmap step 2 complete** (timing
-  correctness: unified extraction in the library, verified against all three
+- **Active work (this session):** legacy-timestamps sweep + re-extraction
+  (`cleanup` branch). **Sweep done** (read-only; results in
+  `audits/2026-11-24-timestamps-sweep/`): of 150 primary movies, 86
+  legacy-shifted (#22), 17 hand-rescued (#24), 38 already correct; pairing
+  rebuilt from counter fingerprints + uTime order — manifest has **0 wrong
+  pairs, 65 missing ones** (now recovered). Re-extraction worklist: **98
+  ready, 8 needs-confirm (`_redo`/`_neu` copies with suggested mappings),
+  2 blocked** (`2023-04-15/2/megamat_001_redo` name typo;
+  `2023-09-21/1/validation2f` counts match no episode — suspect recording).
+- **Next action:** on the user's go — re-extract the 98 ready movies, writing
+  **`timestamps_reextracted.npy`** next to the old file (decided 2026-11-24:
+  never overwrite `timestamps.npy`; cutover happens during the plane_times
+  migration, and `load_timestamps` will warn when a stale file has a
+  re-extracted sibling). Then decide the 8 needs-confirm mappings with the
+  user.
+- **Previous milestone:** **roadmap step 2 complete** (timing correctness:
+  unified extraction in the library, verified against all three
   ground-truthed 2023-04-11/2 recordings; 3 commits, 73 tests green).
 - **Next action:** roadmap step 3 — deduplicate and guard: delete the
   verbatim duplicates (#21), strip import-time execution (`master.py`,

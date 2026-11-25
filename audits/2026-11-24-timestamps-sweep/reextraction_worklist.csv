@@ -1,0 +1,109 @@
+date,fly,movie,convention,thorsync,in_manifest,raw_candidate,status
+2022-08-20,1,validation0,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-08-20,1,validation0_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2022-08-20,2,validation0,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-08-29,1,validation1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-08-29,2,validation1_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2022-08-29,2,validation1_002,legacy_shifted (#22: one volume late),SyncData003,True,,ready
+2022-08-29,3,validation1_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2022-08-30,1,validation1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-09-21,1,odorspace0,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-09-22,1,odorspace0,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-09-22,1,odorspace0_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2022-09-22,2,odorspace0,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-09-26,1,odorspace1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-09-26,2,odorspace1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-09-26,3,odorspace1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-10-10,1,megamat0,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2022-10-10,2,megamat0,legacy_shifted (#22: one volume late),SyncData003,True,,ready
+2022-10-11,1,megamat0,legacy_shifted (#22: one volume late),SyncData003,True,,ready
+2022-10-11,1,megamat0_001,legacy_shifted (#22: one volume late),SyncData005,True,,ready
+2022-10-21,2,megamat1,legacy_shifted (#22: one volume late),SyncData001,False,,ready
+2022-10-21,2,megamat1_001,legacy_shifted (#22: one volume late),SyncData002,False,,ready
+2022-10-26,1,megamat1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-10-26,1,megamat1_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2022-10-26,1,megamat1_001_redo,legacy_shifted (#22: one volume late),,False,megamat1_001 -> SyncData002,needs-confirm (copy of megamat1_001 -> SyncData002?)
+2022-10-26,1,megamat1_002,legacy_shifted (#22: one volume late),SyncData003,True,,ready
+2022-10-26,1,megamat1_003,legacy_shifted (#22: one volume late),SyncData004,True,,ready
+2022-10-26,2,megamat1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-10-26,2,megamat1_redo,legacy_shifted (#22: one volume late),,False,megamat1 -> SyncData001,needs-confirm (copy of megamat1 -> SyncData001?)
+2022-10-26,2,megamat1_shuffled,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2022-10-26,2,megamat1_singleplane,hand_rescued (#24: synthetic final entry),SyncData003,True,,ready
+2022-10-26,3,megamat1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-11-10,1,megamat0,legacy_shifted (#22: one volume late),SyncData001,False,,ready
+2022-11-10,1,megamat0_002,legacy_shifted (#22: one volume late),SyncData003,False,,ready
+2022-11-13,1,megamat1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-11-13,2,megamat1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2022-11-13,2,megamat1_001,"unrecognized (phase=9, stride=40, member=100%)",SyncData002,True,,ready
+2022-11-13,2,megamat1_002,legacy_shifted (#22: one volume late),SyncData003,True,,ready
+2022-11-13,3,megamat1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2023-04-11,2,megamat1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2023-04-11,2,megamat1_calyx,hand_rescued (#24: synthetic final entry),SyncData002,True,,ready
+2023-04-11,2,megamat1_calyx_001,hand_rescued (#24: synthetic final entry),SyncData003,True,,ready
+2023-04-11,2,megamat1_calyx_neu,hand_rescued (#24: synthetic final entry),,True,megamat1_calyx -> SyncData002,needs-confirm (copy of megamat1_calyx -> SyncData002?)
+2023-04-11,2,megamat1_redo,legacy_shifted (#22: one volume late),,False,megamat1 -> SyncData001,needs-confirm (copy of megamat1 -> SyncData001?)
+2023-04-11,3,megamat1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2023-04-11,3,megamat1_calyx,hand_rescued (#24: synthetic final entry),SyncData002,True,,ready
+2023-04-11,3,megamat1_redo,legacy_shifted (#22: one volume late),,False,megamat1 -> SyncData001,needs-confirm (copy of megamat1 -> SyncData001?)
+2023-04-13,1,megamat1_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-04-13,1,megamat1_001_redo,legacy_shifted (#22: one volume late),,False,megamat1_001 -> SyncData002,needs-confirm (copy of megamat1_001 -> SyncData002?)
+2023-04-13,1,megamat1_lobes_002,"unrecognized (phase=184, stride=370, member=100%)",SyncData007,True,,ready
+2023-04-15,1,megamat1_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-04-15,1,megamat1_single_plane,hand_rescued (#24: synthetic final entry),SyncData003,False,,ready
+2023-04-15,1,megamat1_single_plane_001,hand_rescued (#24: synthetic final entry),SyncData004,False,,ready
+2023-04-15,2,megamat1,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2023-04-15,2,megamat1_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-04-15,2,megamat1_redo,legacy_shifted (#22: one volume late),,False,megamat1 -> SyncData001,needs-confirm (copy of megamat1 -> SyncData001?)
+2023-04-15,2,megamat_001_redo,legacy_shifted (#22: one volume late),,False,,BLOCKED (no verified pairing)
+2023-05-10,2,megamat1_calyx_001,hand_rescued (#24: synthetic final entry),SyncData002,True,,ready
+2023-05-10,2,megamat1_calyx_001_neu,hand_rescued (#24: synthetic final entry),,False,megamat1_calyx_001 -> SyncData002,needs-confirm (copy of megamat1_calyx_001 -> SyncData002?)
+2023-08-29,1,prospective0,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2023-08-29,2,prospective0_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-09-05,2,validation2a,legacy_shifted (#22: one volume late),SyncData001,True,,ready
+2023-09-05,2,validation2a_001,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-09-11,1,validation2c,"unrecognized (phase=19, stride=200, member=100%)",SyncData001,True,,ready
+2023-09-12,1,reference,hand_rescued (#24: synthetic final entry),SyncData001,True,,ready
+2023-09-12,1,validation2c_0,hand_rescued (#24: synthetic final entry),SyncData002,True,,ready
+2023-09-12,1,validation2c_1,hand_rescued (#24: synthetic final entry),SyncData003,True,,ready
+2023-09-13,1,reference,hand_rescued (#24: synthetic final entry),SyncData001,True,,ready
+2023-09-13,1,validation2c_0,hand_rescued (#24: synthetic final entry),SyncData002,True,,ready
+2023-09-13,1,validation2c_1,hand_rescued (#24: synthetic final entry),SyncData003,True,,ready
+2023-09-19,1,validation2e,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-09-19,2,validation2e,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-09-21,1,validation2f,unrecognized (only 90% of stack_times appear in frame_times),,True,,BLOCKED (no verified pairing)
+2023-09-21,2,validation2f,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-10-03,1,validation2g,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-10-03,2,validation2g_single_plane,hand_rescued (#24: synthetic final entry),SyncData001,True,,ready
+2023-10-16,1,validation2i,legacy_shifted (#22: one volume late),SyncData003,True,,ready
+2023-10-16,1,validation2i_single_plane,hand_rescued (#24: synthetic final entry),SyncData001,True,,ready
+2023-10-16,2,validation2i,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-10-16,3,validation2i,legacy_shifted (#22: one volume late),SyncData002,True,,ready
+2023-10-17,1,validation2j,legacy_shifted (#22: one volume late),SyncData001_0001,True,,ready
+2023-10-17,2,validation2j_001,legacy_shifted (#22: one volume late),SyncData_0003,True,,ready
+2023-10-19,1,validation2k,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-10-25,1,validation2kwm,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-10-25,2,validation2kwm,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-02,1,validation2j_001,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-02,2,validation2j,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-03,1,validation2iwm,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-03,3,validation2iwm,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-07,1,validation2iwmh,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-07,2,validation2iwmh,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-15,3,validation2_weak1b,legacy_shifted (#22: one volume late),SyncData_0001,True,,ready
+2023-11-15,3,validation2_weak1b_001,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-21,1,validation2iwmh1,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-21,2,validation2iwmh1,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-21,2,validation2iwmh1_single_plane,"unrecognized (phase=17, stride=90, member=100%)",SyncData_0001,True,,ready
+2023-11-29,2,validation2iwmh1,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-29,3,validation2iwmh1,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-29,3,validation2iwmh1_single_repeat,legacy_shifted (#22: one volume late),SyncData_0001,True,,ready
+2023-11-29,4,validation2iwmh1,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-11-29,4,validation2iwmh1_single_repeat,legacy_shifted (#22: one volume late),SyncData_0001,True,,ready
+2023-12-06,1,validation2jwmh_001,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-12-06,2,validation2jwmh_001,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-12-13,1,validation2kwmh,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-12-13,1,validation2kwmh_single_repeat,legacy_shifted (#22: one volume late),SyncData_0001,True,,ready
+2023-12-19,1,validation2kwmh,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-12-19,1,validation2kwmh_single_repeat,legacy_shifted (#22: one volume late),SyncData_0001,True,,ready
+2023-12-19,2,validation2kwmh,legacy_shifted (#22: one volume late),SyncData_0002,True,,ready
+2023-12-19,2,validation2kwmh_single_repeat,legacy_shifted (#22: one volume late),SyncData_0001,True,,ready
