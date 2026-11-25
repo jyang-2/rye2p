@@ -114,14 +114,32 @@ project's processed_data; something processed under a different name or in
   has a re-extracted sibling (to be implemented with the batch).
 - Manifest is treated as a claim to verify, never as truth.
 
+## Re-extraction results (2026-11-25)
+
+**98/98 movies re-extracted successfully** (`reextraction_results.csv`;
+`scripts/reextract_timestamps.py`). Every file passed strict count
+validation + pairing fingerprints before being written; each contains a
+`provenance` dict. The measured old−new first-stack deltas match the
+predicted bug signatures: ~one volume period for the #22-shifted files
+(0.34 s for 16+4-plane movies, 0.30 s for 18-plane, 0.17 s for 10-plane,
+…), ~one raw frame (0.017 s) for the hand-rescued single-plane files. Two
+outliers (0.59 s, 3.07 s) are movies whose *old* files were classified
+"unrecognized"/garbage — the delta characterizes the old file's error, not
+the new one. 8 movies logged benign warnings (fuzzy line-name fallback on
+2023-09-12/13; one unpaired pulse edge dropped on three movies) — all
+still validated.
+
 ## Parked next actions
 
-1. **Re-extract the 98 ready movies** (one command, on go).
+1. ~~Re-extract the 98 ready movies~~ **done 2026-11-25** (see above).
 2. Confirm the 8 `_redo`/`_neu` mappings (suggestions are in the worklist).
 3. Optionally extract the never-processed shortlist above (creates new
    processed folders containing only timestamps).
 4. Fix `datadirs.py` raw root (`/local/tensor` → `/local/tensor-archive`,
    roadmap step 3).
+5. Migrate downstream analyses to `timestamps_reextracted.npy` +
+   `plane_times` (roadmap step 5); `load_timestamps` already warns when a
+   stale file is loaded.
 
 ## File guide
 

@@ -41,19 +41,18 @@ Fresh sessions are cheap — this file is the handoff.
   6 unverifiable claims (aborted/suspect recordings — incl. `validation2f`,
   where log says SyncData001 but manifest+time say SyncData002 and counts
   match neither), 3 log typos naming nonexistent movies.
-- **Re-extraction RUNNING (user approved 2026-11-24):**
-  `scripts/reextract_timestamps.py` batch over the 98 ready movies, writing
-  **`timestamps_reextracted.npy`** per movie (never overwrites
-  `timestamps.npy`; provenance dict embedded; strict validation — failures
-  write nothing). Results → `audits/.../reextraction_results.csv`. Pilot
-  (3 movies) verified first: measured old−new first-stack deltas equal the
-  predicted bug signatures exactly (+0.3373 s = one volume for #22-shifted;
-  +0.0166 s = one raw frame for #24 hand-rescued; calyx reproduces the GUI
-  ground truth 23,032 stacks). `load_timestamps` now warns when loading a
-  stale file that has a re-extracted sibling.
-- **After the batch:** commit results CSV; then decide the 8 needs-confirm
-  `_redo`/`_neu` mappings and the optional never-processed extractions
-  (shortlist in FINDINGS.md) with the user.
+- **Re-extraction DONE (2026-11-25): 98/98 ok** —
+  `timestamps_reextracted.npy` written per movie (strict validation +
+  pairing fingerprints passed on every one; `timestamps.npy` untouched;
+  provenance embedded). Deltas vs old files match the bug signatures
+  (one volume period for #22, one raw frame for #24); details in
+  FINDINGS.md "Re-extraction results" + `reextraction_results.csv`.
+  `load_timestamps` warns when loading a stale file with a re-extracted
+  sibling.
+- **Next decisions (user):** the 8 needs-confirm `_redo`/`_neu` mappings;
+  optional extraction of the never-processed shortlist (FINDINGS.md);
+  downstream migration to the re-extracted files + `plane_times`
+  (roadmap step 5).
 - **Previous milestone:** **roadmap step 2 complete** (timing correctness:
   unified extraction in the library, verified against all three
   ground-truthed 2023-04-11/2 recordings; 3 commits, 73 tests green).
