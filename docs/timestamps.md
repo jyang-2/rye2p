@@ -352,7 +352,17 @@ saved with `len(frame_times) == 90749` against an expected 90,740 (not even
 divisible by `steps_per_frame=20` — `plane_times` refuses it outright).
 
 Also validate the **pairing** of ThorSync episode ↔ ThorImage folder before
-trusting any timestamps: nothing in either file names the other. Three cheap
+trusting any timestamps: nothing in either file names the other. Nor does
+ThorSync record a wall-clock time *anywhere* in its own files (checked
+2026-11-24: `Episode001.h5` has zero HDF5 attributes, the settings xml has
+only hardware timing parameters, and `Global/GCtr` is a relative 20 MHz
+counter with no epoch) — the h5 **mtime** (end of recording) is the only
+record of when an episode ran, so preserve mtimes when copying raw data
+(`cp -p` / `rsync -a`). ThorImage, by contrast, embeds its start time inside
+`Experiment.xml` (`Date` element, `uTime` unix seconds), which survives any
+copy. Several archived dates have batch-rewritten episode mtimes (useless as
+clocks, though their *order* survives) — the 2026-11-24 pairing audit worked
+around this with counter fingerprints + acquisition-order matching. Three cheap
 fingerprints identify the right episode: acquisition order/time of day,
 `FrameCounter`'s final value vs. the movie's frame count, and the realized
 frame rate (median counter-increment spacing) vs. `frameRate` in
