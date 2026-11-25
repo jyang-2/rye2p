@@ -32,6 +32,15 @@ Fresh sessions are cheap — this file is the handoff.
   ready, 8 needs-confirm (`_redo`/`_neu` copies with suggested mappings),
   2 blocked** (`2023-04-15/2/megamat_001_redo` name typo;
   `2023-09-21/1/validation2f` counts match no episode — suspect recording).
+- **Stimulus-log cross-check (2026-11-24, same audit dir):** parsed all
+  `stimulus_info_<date>.yaml` human logs (never machine-read before) →
+  184 pairing claims: **168 agree** with the re-derived pairings, **7 log
+  errors** (all fingerprint-backed: false-start episodes the logger didn't
+  count on 2022-11-10 / 2023-08-21, swapped neighbours on
+  2023-11-29/12-06/12-19, ThorImage auto-rename on 2023-04-11 fly 1),
+  6 unverifiable claims (aborted/suspect recordings — incl. `validation2f`,
+  where log says SyncData001 but manifest+time say SyncData002 and counts
+  match neither), 3 log typos naming nonexistent movies.
 - **Next action:** on the user's go — re-extract the 98 ready movies, writing
   **`timestamps_reextracted.npy`** next to the old file (decided 2026-11-24:
   never overwrite `timestamps.npy`; cutover happens during the plane_times

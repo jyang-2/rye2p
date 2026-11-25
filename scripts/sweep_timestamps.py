@@ -328,6 +328,128 @@ def audit_pairing(manifest_pairs: dict) -> list[dict]:
     return rows
 
 
+# ------------------------------------------------ stimulus-log cross-check
+
+def parse_stimulus_log(path: Path) -> list[dict]:
+    """Parse one human-written ``stimulus_info_<date>.yaml`` acquisition log.
+
+    Line-based and forgiving on purpose — these logs were never machine-read:
+    fly boundaries exist only as ``# fly N`` comments, indentation varies,
+    and some entries carry a shifted-fields typo
+    (``- acquisition: <movie>`` / ``ThorImage: SyncData00N`` / empty
+    ``ThorSync:``), which is repaired here.
+
+    Returns one dict per acquisition entry: fly, thorimage, thorsync, line.
+    """
+    import re
+
+    entries = []
+    fly = None
+    block = None
+
+    def close(block):
+        if block is None:
+            return
+        ti, ts, scalar = block["ti"], block["ts"], block["scalar"]
+        if scalar and ti and re.match(r"SyncData", ti) and not ts:
+            ti, ts = scalar, ti  # shifted-fields typo
+        elif scalar and not ti:
+            ti = scalar
+        if ti:
+            entries.append(dict(fly=block["fly"], thorimage=ti, thorsync=ts,
+                                line=block["line"]))
+
+    for i, raw in enumerate(path.read_text(errors="replace").splitlines(), 1):
+        m = re.match(r"\s*#\s*fly\s*0*(\d+)", raw, re.IGNORECASE)
+        if m:
+            fly = m.group(1)
+            continue
+        m = re.match(r"\s*-\s*acquisition:\s*(\S.*)?$", raw)
+        if m:
+            close(block)
+            scalar = (m.group(1) or "").split("#")[0].strip() or None
+            block = dict(fly=fly, scalar=scalar, ti=None, ts=None, line=i)
+            continue
+        if block is not None:
+            m = re.match(r"\s*(ThorImage|ThorSync):\s*(.*)$", raw)
+            if m:
+                val = m.group(2).split("#")[0].strip().rstrip(",")
+                if m.group(1) == "ThorImage":
+                    # honor recorded renames; drop other parentheticals
+                    ren = re.search(r"\(renamed to (\w+)\)", val)
+                    val = ren.group(1) if ren else re.sub(r"\s*\(.*\)\s*$", "", val)
+                if val.lower() in ("", "null", "none", "~"):
+                    val = None
+                block["ti" if m.group(1) == "ThorImage" else "ts"] = val
+    close(block)
+    return entries
+
+
+def _sync_key(name):
+    """Digit groups of an episode name — 'SyncData001_0001' == 'SyncData001_001'."""
+    import re
+    return tuple(int(g) for g in re.findall(r"\d+", name or "")) or None
+
+
+def audit_stimulus_logs(pair_rows: list[dict]) -> list[dict]:
+    """Diff the human acquisition logs against the re-derived pairings.
+
+    Episode names compare by digit groups (zero-padding and stray trailing
+    characters in the hand-written log are cosmetic); a log entry listing
+    several candidates ('SyncData001 (or SyncData002?)') agrees if the audit
+    pairing is among them.
+    """
+    import re
+
+    audit = {(r["date"], r["fly"], r["thorimage"]): r for r in pair_rows}
+    rows = []
+    for log in sorted(RAW_DIR.glob("*/stimulus_info_*.yaml")):
+        date = log.parent.name
+        for e in parse_stimulus_log(log):
+            if e["thorsync"] is None:
+                continue  # anatomy / no-sync entries aren't pairing claims
+            key = (date, e["fly"] or "?", e["thorimage"])
+            row = dict(date=date, fly=e["fly"], thorimage=e["thorimage"],
+                       log_thorsync=e["thorsync"], log_line=e["line"])
+            tokens = re.findall(r"SyncData\w*", e["thorsync"]) or [e["thorsync"]]
+            hit = audit.get(key)
+            if hit is None:
+                # underscore-insensitive fallback for hand-written names
+                squash = lambda s: s.replace("_", "").lower()
+                matches = [v for (d, f, ti), v in audit.items()
+                           if d == date and f == (e["fly"] or "?")
+                           and squash(ti) == squash(e["thorimage"])]
+                if len(matches) == 1:
+                    hit = matches[0]
+            if hit is None:
+                row["audit_pairing"] = None
+                row["pairing_source"] = None
+                row["verdict"] = "log_names_unknown_movie (typo/rename?)"
+            else:
+                best = hit.get("best_pairing")
+                row["audit_pairing"] = best
+                row["pairing_source"] = hit.get("pairing_source")
+                if not best:
+                    row["verdict"] = "log_claim_unverified (audit has no pairing)"
+                elif _sync_key(tokens[0]) == _sync_key(best):
+                    row["verdict"] = ("agrees" if tokens[0] == best
+                                      else "agrees (log name cosmetic)")
+                elif any(_sync_key(t) == _sync_key(best) for t in tokens):
+                    row["verdict"] = "agrees (log was unsure; audit resolves)"
+                else:
+                    row["verdict"] = f"LOG_DISAGREES (audit evidence: {row['pairing_source']})"
+            rows.append(row)
+    # duplicate claims for one movie (e.g. two runs logged under one name)
+    seen = {}
+    for r in rows:
+        k = (r["date"], r["fly"], r["thorimage"])
+        if k in seen:
+            seen[k]["verdict"] += " +duplicate_log_entry"
+            r["verdict"] += " +duplicate_log_entry"
+        seen[k] = r
+    return rows
+
+
 # -------------------------------------------------------------- report
 
 def write_csv(path: Path, rows: list[dict]):
@@ -362,11 +484,16 @@ def main():
     print(f"  {len(proc_rows)} timestamps.npy files audited", flush=True)
 
     pair_rows = []
+    log_rows = []
     if not args.skip_pairing:
         print("auditing raw_data pairing ...", flush=True)
         pair_rows = audit_pairing(manifest_pairs)
         write_csv(out / "pairing_audit.csv", pair_rows)
         print(f"  {len(pair_rows)} ThorImage acquisitions checked", flush=True)
+        print("cross-checking stimulus_info logs ...", flush=True)
+        log_rows = audit_stimulus_logs(pair_rows)
+        write_csv(out / "stimulus_log_audit.csv", log_rows)
+        print(f"  {len(log_rows)} logged pairing claims checked", flush=True)
 
     # ---- re-extraction worklist: broken files x verified pairing
     pairing_best = {(r["date"], r["fly"], r["thorimage"]): r.get("best_pairing")
@@ -437,6 +564,20 @@ def main():
                              f"manifest={r['manifest_thorsync']} "
                              f"time={r['time_match']} fp={r['fingerprint_match']} "
                              f"→ {r['verdict']}")
+
+    if log_rows:
+        lines += ["", f"## Stimulus-log cross-check ({len(log_rows)} logged "
+                      f"pairing claims from stimulus_info_*.yaml)", ""]
+        for k, v in count(log_rows, "verdict").items():
+            lines.append(f"- **{v}** × {k}")
+        log_flagged = [r for r in log_rows if not r["verdict"].startswith("agrees")]
+        if log_flagged:
+            lines += ["", "### Flagged log entries", ""]
+            for r in log_flagged:
+                lines.append(f"- {r['date']}/fly{r['fly']}/{r['thorimage']} "
+                             f"(log line {r['log_line']}): log says "
+                             f"{r['log_thorsync']}, audit says "
+                             f"{r['audit_pairing']} → {r['verdict']}")
 
     if worklist:
         ready = [w for w in worklist if w["status"] == "ready"]

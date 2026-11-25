@@ -51,6 +51,37 @@ manifest: `flat_linked_thor_acquisitions.json` (141 entries).
 - 2023-09-21/1/validation2f: manifest=SyncData002 time=SyncData002 fp=None → time_only (frame counts match no episode!)
 - 2023-10-17/1/fastz_test: manifest=None time=None fp=None → unmatched
 
+## Stimulus-log cross-check (184 logged pairing claims from stimulus_info_*.yaml)
+
+- **159** × agrees
+- **6** × log_claim_unverified (audit has no pairing)
+- **6** × agrees +duplicate_log_entry
+- **4** × LOG_DISAGREES (audit evidence: fp)
+- **3** × log_names_unknown_movie (typo/rename?)
+- **2** × LOG_DISAGREES (audit evidence: fp) +duplicate_log_entry
+- **2** × agrees (log name cosmetic)
+- **1** × LOG_DISAGREES (audit evidence: order)
+- **1** × agrees +duplicate_log_entry +duplicate_log_entry
+
+### Flagged log entries
+
+- 2022-11-10/fly1/megamat0_001 (log line 92): log says SyncData002, audit says None → log_claim_unverified (audit has no pairing)
+- 2022-11-10/fly1/megamat0_002 (log line 102): log says SyncData002, audit says SyncData003 → LOG_DISAGREES (audit evidence: order)
+- 2022-11-13/fly1/megamat_001 (log line 89): log says SyncData002, audit says None → log_names_unknown_movie (typo/rename?)
+- 2023-04-11/fly1/megamat1 (log line 88): log says SyncData002, audit says SyncData001 → LOG_DISAGREES (audit evidence: fp) +duplicate_log_entry
+- 2023-04-13/fly1/megamat_singleplane_001 (log line 119): log says SyncData004, audit says None → log_names_unknown_movie (typo/rename?)
+- 2023-08-21/fly1/three_odor_test (log line 85): log says SyncData001, audit says SyncData002 → LOG_DISAGREES (audit evidence: fp)
+- 2023-08-21/fly1/three_odor_test_001 (log line 103): log says SyncData002, audit says SyncData003 → LOG_DISAGREES (audit evidence: fp)
+- 2023-09-11/fly1/pmt_test (log line 68): log says SyncData002, audit says None → log_names_unknown_movie (typo/rename?)
+- 2023-09-14/fly2/validation2d (log line 75): log says SyncData001, audit says None → log_claim_unverified (audit has no pairing)
+- 2023-09-18/fly1/validation2e (log line 85): log says SyncData001, audit says None → log_claim_unverified (audit has no pairing)
+- 2023-09-18/fly2/validation2e (log line 105): log says SyncData001, audit says None → log_claim_unverified (audit has no pairing)
+- 2023-09-21/fly1/validation2f (log line 84): log says SyncData001, audit says None → log_claim_unverified (audit has no pairing)
+- 2023-11-03/fly3/anat_RHS (log line 171): log says SyncData_0002, audit says None → log_claim_unverified (audit has no pairing)
+- 2023-11-29/fly2/validation2iwmh1 (log line 85): log says SyncData_0001, audit says SyncData_0002 → LOG_DISAGREES (audit evidence: fp) +duplicate_log_entry
+- 2023-12-06/fly2/validation2jwmh (log line 110): log says SyncData_0002, audit says SyncData_0001 → LOG_DISAGREES (audit evidence: fp)
+- 2023-12-19/fly2/validation2kwmh_single_repeat (log line 127): log says SyncData_0002, audit says SyncData_0001 → LOG_DISAGREES (audit evidence: fp)
+
 ## Re-extraction worklist (98 ready, 10 blocked)
 
 Broken primary movies with a verified ThorSync pairing — see `reextraction_worklist.csv`. Re-extraction writes `timestamps_reextracted.npy` next to the old file (never overwrites `timestamps.npy`).
