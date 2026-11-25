@@ -53,16 +53,31 @@ def load_timestamps(timestamps_file: Union[str, Path]) -> dict:
     These files are pickled dicts saved with ``np.save``, so they require
     ``allow_pickle=True`` and ``.item()`` to unwrap — this helper does both.
 
+    Warns when asked to load a ``timestamps.npy``/``timestamps0.npy`` that has
+    a ``timestamps_reextracted.npy`` sibling: the sibling was re-extracted
+    with the step-2 fixes (first-plane stack times, frame 0 kept), while the
+    requested file still carries the pre-fix errors (see known issues
+    #22/#24).
+
     Args:
-        timestamps_file: path to ``timestamps.npy`` (or ``timestamps0.npy``).
+        timestamps_file: path to ``timestamps.npy`` (or ``timestamps0.npy``,
+            or ``timestamps_reextracted.npy``).
 
     Returns:
         dict with keys ``frame_times``, ``stack_times``, ``scope_ict``,
-        ``scope_fct``, ``olf_ict``, ``olf_fct`` (and, if the file went through
-        ``fix_frame_times.fix_timestamps0``, the extra ``split_*`` /
-        ``n_*_per_pulse`` keys).
+        ``scope_fct``, ``olf_ict``, ``olf_fct`` (plus the ``split_*`` /
+        ``n_*_per_pulse`` keys for re-extracted files and files that went
+        through ``fix_frame_times.fix_timestamps0``).
     """
-    return np.load(Path(timestamps_file), allow_pickle=True).item()
+    timestamps_file = Path(timestamps_file)
+    sibling = timestamps_file.with_name("timestamps_reextracted.npy")
+    if timestamps_file.name != sibling.name and sibling.is_file():
+        warnings.warn(
+                f"loading {timestamps_file.name}, but a corrected "
+                f"timestamps_reextracted.npy exists in the same folder — the "
+                f"requested file carries the pre-2026 timing bugs (stack "
+                f"times up to one volume late; known issues #22/#24)")
+    return np.load(timestamps_file, allow_pickle=True).item()
 
 
 def plane_times(

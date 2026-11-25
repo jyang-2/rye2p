@@ -85,3 +85,29 @@ def test_real_example_first_plane_equals_stack_times():
     pt = plane_times(ft, n_z=steps)  # treat all steps as kept planes
     assert pt.shape == (st.size, steps)
     np.testing.assert_allclose(pt[:, 0], st)
+
+
+def test_load_timestamps_warns_when_reextracted_sibling_exists(tmp_path):
+    """A stale timestamps.npy with a corrected sibling must warn on load."""
+    import warnings as _warnings
+
+    stale = tmp_path / "timestamps.npy"
+    fixed = tmp_path / "timestamps_reextracted.npy"
+    np.save(stale, {"frame_times": np.arange(4.0)})
+    np.save(fixed, {"frame_times": np.arange(4.0)})
+
+    with pytest.warns(UserWarning, match="timestamps_reextracted"):
+        ts_module.load_timestamps(stale)
+
+    # loading the corrected file itself must stay silent
+    with _warnings.catch_warnings():
+        _warnings.simplefilter("error")
+        ts_module.load_timestamps(fixed)
+
+    # no sibling -> silent
+    alone = tmp_path / "sub"
+    alone.mkdir()
+    np.save(alone / "timestamps.npy", {"frame_times": np.arange(4.0)})
+    with _warnings.catch_warnings():
+        _warnings.simplefilter("error")
+        ts_module.load_timestamps(alone / "timestamps.npy")
