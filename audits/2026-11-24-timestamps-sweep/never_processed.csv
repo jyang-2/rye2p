@@ -1,0 +1,78 @@
+date,fly,thorimage,pairing,verdict,log_thorsync,log_notes
+2022-08-29,2,validation1,SyncData001,manifest_missing (fp),SyncData001,"12 trials, 12 minutes one presentation of each odor (first presentation that we drop) ~ 1 plane (2 um) of drift 42700 frames total; 2135 timepoints;"
+2022-08-29,3,validation1,SyncData001,manifest_missing (fp),SyncData001,"16 + 4 planes 12 minutes, 12 trials; 1 block shuffled, starting w/ paraffin strong responses, very little drift pid baseline not 100% stable, but should be okay"
+2022-10-10,1,megamat0_single_repeats,SyncData001,manifest_missing (fp),SyncData001,"channel A gain = 10 one presentation of every odor (17 odors) 17 trials, ~17 min movie strong responses! no PID (out for repair) 16 + 4 flyback frames"
+2022-10-10,2,megamat0_single_repeats,SyncData002,manifest_missing (fp),SyncData002,1 presentation of each odor (17 odors) (same as for fly 1) 16 + 4 planes; response doesn't return to baseline after EP @ -3 (pin 50) 60500 frames total; 3025 timepoints;
+2022-10-10,2,paraffin,SyncData001,manifest_missing (order),SyncData001,"3x paraffin odor pulses channel A gain = 15 slight response from paraffin ROI in thorimage had mean fluorescence ~380 at baseline, and peak response ~420 (+40 amplitude) 16 + 4 planes; 10660 frames total; 533 timepoints;"
+2022-10-10,2,paraffin_001,SyncData004,manifest_missing (order),SyncData004,10660 frames total; 533 timepoints;
+2022-10-11,1,megamat0_,SyncData002,manifest_missing (fp),SyncData003,"pin 44 might not be working!!! strong b-citronellol response (1st stim) shuffled blocks x 3 weak methyl salicylate response, but there's definitely a response 181520 frames; 9076 timepoints; plane 1 at start --> plane 4 at end"
+2022-10-11,1,paraffin,SyncData001,manifest_missing (order),SyncData001,paraffin attached to pin/solenoid 49 before VA vial plugged in for the first time this imaging session little to no response 10660 frames total; 533 timepoints;
+2022-10-11,1,paraffin_001,SyncData004,manifest_missing (order),SyncData004,slight paraffin response 10660 frames; 533 timepoints;
+2022-10-26,1,spontaneous,,unmatched,,(no log entry found)
+2022-10-26,1,test_flyback,,unmatched,,(no log entry found)
+2022-10-26,1,test_flyback_step3um,,unmatched,,(no log entry found)
+2022-10-26,2,test_flyback,,unmatched,,(no log entry found)
+2022-11-10,1,megamat0_001,,unmatched,SyncData002,"stopped early, too much drift (right as trial 18 pulse was starting) flyback time adjustment 0 ms"
+2022-11-10,1,test_flyback_frames,,unmatched,,(no log entry found)
+2022-11-10,1,testing_flyback_frames,,unmatched,,(no log entry found)
+2022-11-10,1,testing_flyback_frames_001,,unmatched,,(no log entry found)
+2022-11-10,1,testing_flyback_frames_002,,unmatched,,(no log entry found)
+2022-11-13,1,megamat1_001,SyncData002,manifest_missing (fp),SyncData002,consecutive repeats single plane; 4 frame average; 15 fps at z=25 um 23036 frames total;
+2023-04-11,1,megamat1,SyncData001,manifest_missing (fp),SyncData002,"2 um step size very weak pentanoic acid (VA) response, benzaldehyde response (note: aliquoted 1-8ol, 1-6ol, benzaldehyde into 2 mL sampling vials) some odor responses very weak... 90740 frames total, 4537 timepoints"
+2023-04-11,1,megamat1_001,SyncData002,manifest_missing (order),,(no log entry found)
+2023-04-13,1,megamat1,SyncData001,manifest_missing (order),SyncData001,"2 um z-step volumetric scan 25 minute recording, nice strong responses 90760 frames total, 4538 timepoints discard, air flow was 0.6 L + 0.05 L RHS on screen"
+2023-04-13,1,megamat1_single_plane_001,SyncData004,manifest_missing (order),,(no log entry found)
+2023-04-15,1,megamat1,SyncData001,manifest_missing (order),SyncData001,"2 um step size, 16+4 planes nice strong responses, responses return to baseline MB looks a little funny though MS response strong for this fly too... 90755 frames, 2593 timepoints drift near the end, rerunning just in case it's settled don't analyze"
+2023-08-21,1,three_odor_test,SyncData002,manifest_missing (fp),SyncData001,4 frame average 256 x 256 px 4x zoom LHS on screen odors are old (mixed 5/11/2023) odor responses! 4004 frames total z = 30
+2023-08-21,1,three_odor_test_001,SyncData003,manifest_missing (fp),SyncData002,"512 x 512 px, 5x zoom, single plane 3 frame average width = 8.1x zoom, 75.46 um/px 2751 frames total 10.1 fps"
+2023-09-05,1,validation2a,SyncData001,manifest_missing (fp),SyncData001,(no log entry found)
+2023-09-05,3,validation2a,SyncData001,manifest_missing (fp),SyncData001,(no log entry found)
+2023-09-05,3,validation2a_001,SyncData002,manifest_missing (fp),SyncData002,(no log entry found)
+2023-09-06,1,validation2a,SyncData001,manifest_missing (fp),SyncData001,(no log entry found)
+2023-09-06,2,validation2a,SyncData001,manifest_missing (fp),SyncData001,"MB looks pretty good 138,780 timepoints total brain died - got very bright, odor responses became very strong * broad"
+2023-09-07,1,megamat_subset_test,SyncData001,manifest_missing (fp),,(no log entry found)
+2023-09-08,1,test,SyncData001,manifest_missing (fp),,(no log entry found)
+2023-09-08,2,test,,time_only (frame counts match no episode!),,(no log entry found)
+2023-09-08,2,test_001,,time_only (frame counts match no episode!),,(no log entry found)
+2023-09-08,2,test_002,SyncData003,manifest_missing (fp),,(no log entry found)
+2023-09-08,2,test_003,SyncData004,manifest_missing (fp),,(no log entry found)
+2023-09-08,3,test,SyncData001,manifest_missing (fp),,(no log entry found)
+2023-09-08,4,test,SyncData001,manifest_missing (order),,(no log entry found)
+2023-09-08,4,test_001,SyncData002,manifest_missing (order),,(no log entry found)
+2023-09-09,1,validation2b,SyncData001,manifest_missing (fp),SyncData001,gain 25x 1 odor repeat each
+2023-09-09,2,validation2b,SyncData001,manifest_missing (fp),SyncData001,"gain 30x weak responses to benzyl benzoate 2-butanone and 1-hexanol responses look somewhat weak 53,3880 frames total;"
+2023-09-09,2,validation2b_001,SyncData002,manifest_missing (fp),SyncData002,"increasing air flow to 0.3 + 1.7 carrier flow seems to increase the response strength Also changed the odor pulse to 3 seconds Stronger odor responses; Stopped b/c saline ran out and restarted Bulk fluorescence not going down after 1-hexanol :/ seems like saline may have run out partway through, brain stopped responding not enough max frames, stopped early at trial 42 :( 150,000 frames total; 750,000 timepoints strong odor in box after movie; consider decreasing odor pulse time"
+2023-09-11,1,pmt_test_volumetric,SyncData002,manifest_missing (fp),,(no log entry found)
+2023-09-14,1,validation2d,SyncData001,manifest_missing (fp),SyncData001,"very strong responses, bright cells (left brain a while before starting imaging) stopped early (afraid of brain dying and triggering the PMT shutters)"
+2023-09-14,2,validation2d,,unmatched,SyncData001,"16 + 4 planes flow 1.7 L + 300 mL responses started looking nice during the second presentation block (?) - could start to hear the solenoids clicking some nice responses, kind of confusing 181480 frames total; 9074 timepoints"
+2023-09-14,2,validation2d_single_plane,SyncData002,manifest_missing (fp),SyncData002,unsure if I can see eucalyptol response stopped early (not enought max frames)
+2023-09-18,1,test_fastz,,unmatched,,(no log entry found)
+2023-09-18,1,test_fastz_001,,time_only (frame counts match no episode!),,(no log entry found)
+2023-09-18,1,validation2e,,time_only (frame counts match no episode!),SyncData001,"fast-z not stable, changed flyback time adjustment from -16.3 ms --> 0 ms responses! movie look good, hoping it stays stable PID not positioned at odor tube (ignore) 1-6ol was left open last week...might be the cause of the weak hexanol response 16 + 4 planes; 2 um z-step; 181,380 frames total;"
+2023-09-18,2,validation2e,,time_only (frame counts match no episode!),SyncData001,movie looks not sharp for some reason; imaging anyway; (consider wiping off the objective next time)
+2023-09-18,2,validation2e_single_plane,SyncData002,manifest_missing (fp),SyncData002,single plane; 1x repeat; 6 frame average; 10077 frames total;
+2023-09-21,1,test_fastz,,unmatched,,(no log entry found)
+2023-10-03,2,validation2g,SyncData002,manifest_missing (fp),SyncData002,"brain died partway through (very bright) - saline ran out :( 108,180 frames when stopped at trial 31/33 don't bother to analyze"
+2023-10-03,3,validation2g,SyncData002,manifest_missing (fp),SyncData002,"not sure what happened, lots of drift must have happened after I came in at the end maybe re-run? :'( with 0 flyback time adjustment? brain probably came loose 117,440 frames total brain quality still looks great at the end though? always check power and calibrate before imaging"
+2023-10-03,3,validation2g_single_plane,SyncData001,manifest_missing (fp),SyncData001,"5.1x zoom; 11.9 fps, 5-frame average signal looks great! Looks stable also, hoping this recording is good for the volumetric movie 7,830 frames total;"
+2023-10-12,1,validation2h_single_plane,SyncData001,manifest_missing (fp),SyncData001,"4.9x zoom (0.482 um/px) 5 plane average, 11.9 fps responses not very strong; 2-mba is very strong; switching to 2-mba @ -4 for next movie, will use 1.7 + 300 mL air flow 12,101 frames total cells getting very bright; brain probably not healthy; not doing the long recording single plane movie might still be worth imaging"
+2023-10-12,2,validation2h,SyncData002,manifest_missing (fp),SyncData002,"brain started dying, stopped it early don't bother to analyze"
+2023-10-12,2,validation2h_single_plane,SyncData001,manifest_missing (fp),SyncData001,"1x repeats 1.7L + 300 mL air flow 5 frame average, 11.9 fps 4.8x zoom imaging RHS on screen 12,100 frames total;"
+2023-10-14,1,validation2i_single_plane,SyncData001,manifest_missing (fp),SyncData001,"5 frame average, 11.9 fps 1.8L + 200 mL flow really nice prep, but some motion and drift messing up the recording :("
+2023-10-16,4,validation2i,SyncData002,manifest_missing (fp),SyncData002,1.8L + 200 mL flow 16 + 4 planes; 2 um z-step no visible responses; stopped early; don't bother to analyze
+2023-10-16,4,validation2i_single_plane,SyncData001,manifest_missing (fp),SyncData001,"5 frame average, 11.9 fps very weak responses overall 12,100 frames total;"
+2023-10-17,1,fastz_test,,unmatched,,(no log entry found)
+2023-10-17,2,validation2j,SyncData_0002,manifest_missing (order),SyncData_0002,"16 + 2 planes, 2 um z-step volume time adjustment = -10 ms flyback time adjustment = -4 ms 181,476 frames total;"
+2023-11-03,2,validation2iwm_single_plane,SyncData_0001,manifest_missing (fp),SyncData_0001,"4.9x zoom weak/no responses by eye 12,100 frames total"
+2023-11-10,1,validation2_weak0,SyncData_0001,manifest_missing (fp),SyncData_0001,"200 mL flow, 2s odor pulse 32,022 frames total"
+2023-11-10,1,validation2_weak0_001,SyncData_0002,manifest_missing (order),SyncData_0002,"200 mL flow, 2s odor pulse, 30s ITI (movie 13.5 min long) odors repeated quickly 48,042 frames total; 2699 timepoints"
+2023-11-10,1,validation2_weak0_002,SyncData_0003,manifest_missing (order),SyncData_0003,"same as validation2_weak0_001, but 3s odor pulses instead of 2 48,042 frames total; 2699 timepoints"
+2023-11-15,1,validation2_weak1a,SyncData_0001,manifest_missing (fp),SyncData_0001,6408 frames
+2023-11-15,2,validation2_weak1a,SyncData_0001,manifest_missing (order),SyncData_0001,geraniol @ -2: response visible eucalyptol @ -1.75: response clearly visible (-)-alpha-pinene @ -1.75: not sure if response clearly visible 6407 frames
+2023-11-15,2,validation2_weak1b,SyncData_0002,manifest_missing (order),SyncData_0002,6407 frames
+2023-11-29,1,validation2iwmh1,SyncData_0001,manifest_missing (fp),,(no log entry found)
+2023-12-06,1,validation2jwmh,SyncData_0001,manifest_missing (fp),SyncData_0001,18 + 2 planes
+2023-12-06,2,validation2jwmh,SyncData_0001,manifest_missing (fp),SyncData_0002,"60,500 frames total 0.8 + 0.1 flow"
+2023-12-06,3,validation2jwmh,SyncData_0001,manifest_missing (fp),SyncData_0001,"18 + 2 planes, 60,500 frames total; 3,025 timepoints"
+2023-12-06,3,validation2jwmh_001,SyncData_0002,manifest_missing (fp),SyncData_0002,vacuum stopped and fly stopped responding; stopped early
+2023-12-06,4,validation2jwmh_single_plane,SyncData_0001,manifest_missing (fp),SyncData_0001,"256 x 256 px, 8.1x zoom 6.142 frames total 5 frame average"

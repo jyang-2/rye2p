@@ -357,22 +357,31 @@ def parse_stimulus_log(path: Path) -> list[dict]:
             ti = scalar
         if ti:
             entries.append(dict(fly=block["fly"], thorimage=ti, thorsync=ts,
-                                line=block["line"]))
+                                line=block["line"],
+                                notes=" ".join(block["notes"]).strip()))
 
+    notes_mode = False
     for i, raw in enumerate(path.read_text(errors="replace").splitlines(), 1):
         m = re.match(r"\s*#\s*fly\s*0*(\d+)", raw, re.IGNORECASE)
         if m:
             fly = m.group(1)
+            notes_mode = False
             continue
         m = re.match(r"\s*-\s*acquisition:\s*(\S.*)?$", raw)
         if m:
             close(block)
             scalar = (m.group(1) or "").split("#")[0].strip() or None
-            block = dict(fly=fly, scalar=scalar, ti=None, ts=None, line=i)
+            block = dict(fly=fly, scalar=scalar, ti=None, ts=None, line=i,
+                         notes=[])
+            notes_mode = False
+            continue
+        if raw.startswith("---") or re.match(r"\s*#", raw):
+            notes_mode = False
             continue
         if block is not None:
             m = re.match(r"\s*(ThorImage|ThorSync):\s*(.*)$", raw)
             if m:
+                notes_mode = False
                 val = m.group(2).split("#")[0].strip().rstrip(",")
                 if m.group(1) == "ThorImage":
                     # honor recorded renames; drop other parentheticals
@@ -381,6 +390,18 @@ def parse_stimulus_log(path: Path) -> list[dict]:
                 if val.lower() in ("", "null", "none", "~"):
                     val = None
                 block["ti" if m.group(1) == "ThorImage" else "ts"] = val
+                continue
+            if re.match(r"\s*notes:\s*>?\s*(.*)$", raw):
+                notes_mode = True
+                first = re.match(r"\s*notes:\s*>?\s*(.*)$", raw).group(1).strip()
+                if first:
+                    block["notes"].append(first)
+                continue
+            if re.match(r"\s*\w[\w\s]*:", raw):  # another block key ends notes
+                notes_mode = False
+                continue
+            if notes_mode and raw.strip():
+                block["notes"].append(raw.strip())
     close(block)
     return entries
 
@@ -495,6 +516,28 @@ def main():
         write_csv(out / "stimulus_log_audit.csv", log_rows)
         print(f"  {len(log_rows)} logged pairing claims checked", flush=True)
 
+    # ---- never-processed streaming acquisitions, annotated with log notes
+    never_rows = []
+    if pair_rows:
+        squash = lambda s: (s or "").replace("_", "").lower()
+        log_map = {}
+        for log in sorted(RAW_DIR.glob("*/stimulus_info_*.yaml")):
+            for e in parse_stimulus_log(log):
+                log_map[(log.parent.name, e["fly"], squash(e["thorimage"]))] = e
+        proc_all_keys = {(r["date"], r["fly"], r["movie"]) for r in proc_rows}
+        for r in pair_rows:
+            if r["verdict"].startswith(("anatomy", "no_thorsync")):
+                continue
+            if (r["date"], r["fly"], r["thorimage"]) in proc_all_keys:
+                continue
+            e = log_map.get((r["date"], r["fly"], squash(r["thorimage"])))
+            never_rows.append(dict(
+                    date=r["date"], fly=r["fly"], thorimage=r["thorimage"],
+                    pairing=r.get("best_pairing"), verdict=r["verdict"],
+                    log_thorsync=(e or {}).get("thorsync"),
+                    log_notes=(e or {}).get("notes") or "(no log entry found)"))
+        write_csv(out / "never_processed.csv", never_rows)
+
     # ---- re-extraction worklist: broken files x verified pairing
     pairing_best = {(r["date"], r["fly"], r["thorimage"]): r.get("best_pairing")
                     for r in pair_rows}
@@ -578,6 +621,11 @@ def main():
                              f"(log line {r['log_line']}): log says "
                              f"{r['log_thorsync']}, audit says "
                              f"{r['audit_pairing']} → {r['verdict']}")
+
+    if never_rows:
+        lines += ["", f"## Never-processed streaming acquisitions "
+                      f"({len(never_rows)}) — see `never_processed.csv` "
+                      f"(log notes included)", ""]
 
     if worklist:
         ready = [w for w in worklist if w["status"] == "ready"]

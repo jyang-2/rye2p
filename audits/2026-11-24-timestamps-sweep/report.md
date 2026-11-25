@@ -82,6 +82,9 @@ manifest: `flat_linked_thor_acquisitions.json` (141 entries).
 - 2023-12-06/fly2/validation2jwmh (log line 110): log says SyncData_0002, audit says SyncData_0001 → LOG_DISAGREES (audit evidence: fp)
 - 2023-12-19/fly2/validation2kwmh_single_repeat (log line 127): log says SyncData_0002, audit says SyncData_0001 → LOG_DISAGREES (audit evidence: fp)
 
+## Never-processed streaming acquisitions (77) — see `never_processed.csv` (log notes included)
+
+
 ## Re-extraction worklist (98 ready, 10 blocked)
 
 Broken primary movies with a verified ThorSync pairing — see `reextraction_worklist.csv`. Re-extraction writes `timestamps_reextracted.npy` next to the old file (never overwrites `timestamps.npy`).
