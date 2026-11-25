@@ -580,6 +580,9 @@ def main():
     lines = [
         f"# Legacy timestamps sweep — {stamp}",
         "",
+        "> **Start with [FINDINGS.md](FINDINGS.md)** — the hand-written",
+        "> narrative. This file is regenerated tallies.",
+        "",
         f"Read-only audit. processed_data: `{PROC_DIR}`; raw_data: `{RAW_DIR}`;",
         f"manifest: `{MANIFEST.name}` ({len(manifest)} entries).",
         "",

@@ -1,5 +1,8 @@
 # Legacy timestamps sweep — 2026-11-24
 
+> **Start with [FINDINGS.md](FINDINGS.md)** — the hand-written
+> narrative. This file is regenerated tallies.
+
 Read-only audit. processed_data: `/local/matrix/Remy-Data/projects/odor_space_collab/processed_data`; raw_data: `/local/tensor-archive/Remy/odor_space_collab/raw_data`;
 manifest: `flat_linked_thor_acquisitions.json` (141 entries).
 
