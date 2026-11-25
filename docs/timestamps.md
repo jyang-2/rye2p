@@ -355,8 +355,12 @@ Also validate the **pairing** of ThorSync episode ↔ ThorImage folder before
 trusting any timestamps: nothing in either file names the other. Nor does
 ThorSync record a wall-clock time *anywhere* in its own files (checked
 2026-11-24: `Episode001.h5` has zero HDF5 attributes, the settings xml has
-only hardware timing parameters, and `Global/GCtr` is a relative 20 MHz
-counter with no epoch) — the h5 **mtime** (end of recording) is the only
+only hardware timing parameters, and `Global/GCtr` **resets to zero at the
+start of every episode** — a within-recording 20 MHz stopwatch, useless even
+for ordering episodes, though handy for auditing the sample clock: it
+disagrees with samples÷30 kHz by ~1×10⁻⁴, which is also why GCtr-derived
+readouts like the GUI's differ from `k/fs` times in the 4th decimal) — the
+h5 **mtime** (end of recording) is the only
 record of when an episode ran, so preserve mtimes when copying raw data
 (`cp -p` / `rsync -a`). ThorImage, by contrast, embeds its start time inside
 `Experiment.xml` (`Date` element, `uTime` unix seconds), which survives any
