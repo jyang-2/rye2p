@@ -40,6 +40,12 @@ per ThorImage folder: validate folder → copy `Experiment.xml` → write
 6. group frames by scope pulse, truncate partial volumes, derive `stack_times`
 7. sanity-check counts against `thorimage_settings.yaml`, save `timestamps.npy`
 
+**3. `scripts/for_ruoyi/process_day.py`** — the same stages 1–5 as a
+non-interactive CLI for a whole day folder (explicit
+`--acq FLY/THORIMAGE[:THORSYNC[:OLF_CONFIG]]` pairings, verified by
+fingerprint; accepts `Episode_0000.h5`; refuses an olf config whose trial
+count differs from the detected odor pulses). Usage is in its docstring.
+
 **Repair, when counts don't match:** hand-run cells of
 `rye2p/fix_frame_times.py`'s `__main__` block, or
 `scripts/for_yang/check_frame_number.py`. See
@@ -74,7 +80,7 @@ Every library function that chooses an output root
 `RawDataWriteError`** instead of writing when the destination is a raw-data
 location: any path containing a `tensor-archive` or `raw_data` component, or
 a directory that (itself or its parent) holds a raw acquisition file
-(`Image_001_001.raw` / `Image_0001_0001.raw` / `Episode001.h5`). This catches
+(`Image_001_001.raw` / `Image_0001_0001.raw` / `Episode001.h5` / `Episode_0000.h5`). This catches
 swapped `raw_dir`/`proc_dir` arguments and mis-set path literals. Deliberate
 exceptions: set `RYE2P_ALLOW_RAW_WRITES=1` (downgrades to a warning).
 

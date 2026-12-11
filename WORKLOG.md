@@ -81,9 +81,47 @@ Fresh sessions are cheap — this file is the handoff.
   launcher `thorsync-gui`). Verified on all three 2023-04-11/2 recording
   types (fast-z, 4x averaged, single-plane raw) against ground truth.
   **Work on the GUI in sessions rooted in `../rye2p-gui`, not here.**
+- **Ruoyi day processing (2026-12-11, done — side task, doesn't change the
+  roadmap next action):** `ruoyi_kc_xmbc1/raw_data/2026-12-07` → her
+  `processed_data/2026-12-07/` via new `scripts/for_ruoyi/process_day.py`.
+  Open item for Ruoyi/Remy: her `stimulus_info_2026-12-07.yaml` is a blank
+  template — pairing + olf config were inferred from data (entry below).
 - **Parallel sessions:** before starting a second simultaneous session, claim a
   line here (branch + worktree path), e.g.
   `- session B: branch fix-timing, worktree ../rye2p-timing`.
+
+## 2026-12-11 — Processed Ruoyi's 2026-12-07 (upstairs-2p, ruoyi_kc_xmbc1)
+
+**Done**
+- New CLI driver `scripts/for_ruoyi/process_day.py` (library calls only:
+  `preprocess_thorimage` + `extract_timestamps_from_files` + sync_lines.npz /
+  QC png / stimulus tables; explicit `--acq FLY/THORIMAGE[:THORSYNC[:OLF]]`).
+  Run with `PYTHONPATH=. <twoppp311 python>` (rye2p isn't installed there).
+- Outputs in `/local/tensor/Ruoyi/ruoyi_kc_xmbc1/processed_data/2026-12-07/`:
+  `1/stack` (106 vol × 16 z, no ThorSync → movie + settings only) and
+  `2/saline` (3560 vol × 16 z; full contract incl. `timestamps.npy`).
+- `pathguard`: `Episode_0000.h5` (ThorSync 4.4 name) added to the raw
+  fingerprints.
+
+**Why / how**
+- Sandbox mounts `/local/tensor` read-only → pipeline ran sandboxed into the
+  session scratchpad (raw physically unwritable), then one `cp` into
+  `processed_data`; `diff -r` identical; raw listing/size/mtime unchanged.
+
+**Decisions (inferred — the human log is blank)**
+- `saline`↔`SyncData001`: only episode; fingerprints pass (counter 64083 vs
+  64080, 59.289 vs 59.273 Hz); both started 17:57:14.
+- Olf config `20261206_114834_stimuli_.yaml`: 36 pulses × 5.003 s, 30.018 s
+  apart = its 36 trials / 5 s pulse / 30 s trial; file mtime 17:56 that day.
+  (The log's "reference yaml" `…114629…` is 12 trials × 2 s — doesn't match.)
+
+**Open questions**
+- scopePin was already high at ThorSync start, dipped, then rose at 5.814 s
+  ("dropped 1 unpaired edge" warning); extraction is consistent (first frame
+  5.815 s) but worth a glance at the QC png.
+- `utils2p.save_img` warns "truncating ImageJ file" on the 7.5 GB tiff; it
+  reads back (3560,16,256,256) and stk/ sums to 3560.
+- Fly 1 has only the z-stack; fly 2 has no fly metadata in the log.
 
 ## 2026-11-19 (evening) — Roadmap step 2 done: timing correctness
 

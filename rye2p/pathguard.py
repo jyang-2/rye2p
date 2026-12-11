@@ -30,7 +30,8 @@ from pathlib import Path
 RAW_MARKER_DIRNAMES = frozenset({"tensor-archive", "raw_data"})
 
 #: Files whose presence marks a directory as a raw acquisition folder.
-RAW_FINGERPRINT_FILES = ("Image_001_001.raw", "Image_0001_0001.raw", "Episode001.h5")
+RAW_FINGERPRINT_FILES = ("Image_001_001.raw", "Image_0001_0001.raw", "Episode001.h5",
+                         "Episode_0000.h5")
 
 _OVERRIDE_ENV = "RYE2P_ALLOW_RAW_WRITES"
 _TRUTHY = {"1", "true", "yes"}
@@ -48,7 +49,8 @@ def is_raw_data_path(path):
 
 def looks_like_acquisition_dir(dirpath):
     """True if ``dirpath`` contains a raw acquisition file
-    (``Image_001_001.raw`` / ``Image_0001_0001.raw`` / ``Episode001.h5``)."""
+    (``Image_001_001.raw`` / ``Image_0001_0001.raw`` / ``Episode001.h5`` /
+    ``Episode_0000.h5``)."""
     dirpath = Path(dirpath)
     return any(dirpath.joinpath(name).is_file() for name in RAW_FINGERPRINT_FILES)
 
