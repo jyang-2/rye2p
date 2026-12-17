@@ -81,14 +81,50 @@ Fresh sessions are cheap — this file is the handoff.
   launcher `thorsync-gui`). Verified on all three 2023-04-11/2 recording
   types (fast-z, 4x averaged, single-plane raw) against ground truth.
   **Work on the GUI in sessions rooted in `../rye2p-gui`, not here.**
-- **Ruoyi day processing (2026-12-11, done — side task, doesn't change the
-  roadmap next action):** `ruoyi_kc_xmbc1/raw_data/2026-12-07` → her
-  `processed_data/2026-12-07/` via new `scripts/for_ruoyi/process_day.py`.
-  Open item for Ruoyi/Remy: her `stimulus_info_2026-12-07.yaml` is a blank
-  template — pairing + olf config were inferred from data (entry below).
+- **Ruoyi day processing (side task, done through 2026-12-17 — doesn't
+  change the roadmap next action):** all three `ruoyi_kc_xmbc1/raw_data`
+  days (12-07, 12-11, 12-15) → her `processed_data/` via
+  `scripts/for_ruoyi/process_day.py`. Open for Ruoyi/Remy: 12-07 log is
+  blank (pairing/olf config inferred); `2026-12-11/1/saline_left` is a
+  truncated movie (7 of 51 trials); anatomy tif-sequence z-stacks are not
+  processed (pipeline needs a `.raw`).
 - **Parallel sessions:** before starting a second simultaneous session, claim a
   line here (branch + worktree path), e.g.
   `- session B: branch fix-timing, worktree ../rye2p-timing`.
+
+## 2026-12-17 — Processed Ruoyi's 2026-12-11 and 2026-12-15 (ruoyi_kc_xmbc1)
+
+**Done**
+- 8 functional movies → `/local/tensor/Ruoyi/ruoyi_kc_xmbc1/processed_data/`
+  (full contract each): `2026-12-11/1/{test,saline_right,saline_left}`,
+  `2026-12-11/2/saline_right`, `2026-12-15/1/{saline,histamine}_right`,
+  `2026-12-15/2/{saline,histamine}_left`. Same method as 12-07 (sandboxed run
+  into scratch staging → one `cp` → `diff -r` identical; raw listing unchanged).
+- Logged pairings + olf configs (logs filled in this time) all confirmed by
+  fingerprint and by olf-pulse count (17 / 51 / 54 trials, 3 s, 30.02 s apart).
+- `process_day.py` gained: `THORSYNC` may name the episode file
+  (`SyncData002/Episode_0000.h5_001`); `--lenient-counts` (still enforces the
+  pairing fingerprint + frame times == `.raw` frame count); `abbrev` falls
+  back to `name` (CO2 has none → stim would be "nan").
+
+**Findings**
+- `2026-12-11/1/SyncData002`: `Episode_0000.h5` is a 12 s false start
+  (counter max 373); the real episode is `Episode_0000.h5_001`. ThorSync 4.4
+  appends `_001` on a restart inside one folder — a new pairing landmine.
+- `2026-12-11/1/saline_left`: ThorImage stopped at `stimulusMaxFrames=12000`
+  → 666 volumes (2.97–205 s) while ThorSync/olfactometer ran all 51 trials;
+  only the first 7 odor pulses are inside the movie. xml `frames=12000` is
+  not a whole number of volumes (raw has 11988), so strict count validation
+  fails by construction → processed with `--lenient-counts`. `df_stim.csv`
+  lists all 51 trials; filter by `olf_ict < stack_times[-1]`.
+- 12-15 "test" config `20261214_172533` has `[odor, 2]` pin groups (balance
+  pin in the groups) — not used by any recording; the presentation config is
+  single-pin and parses with `parse_olf_config_file`.
+
+**Not done**
+- Anatomy z-stacks (`zstack_lowres`, `anat_*`, `left_hires_preview`): ThorImage
+  tif sequences, no `Image_001_001.raw` → `preprocess_thorimage` can't take
+  them. Ruoyi already saved combined tifs for two of them in raw.
 
 ## 2026-12-11 — Processed Ruoyi's 2026-12-07 (upstairs-2p, ruoyi_kc_xmbc1)
 

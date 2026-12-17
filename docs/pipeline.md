@@ -43,8 +43,10 @@ per ThorImage folder: validate folder → copy `Experiment.xml` → write
 **3. `scripts/for_ruoyi/process_day.py`** — the same stages 1–5 as a
 non-interactive CLI for a whole day folder (explicit
 `--acq FLY/THORIMAGE[:THORSYNC[:OLF_CONFIG]]` pairings, verified by
-fingerprint; accepts `Episode_0000.h5`; refuses an olf config whose trial
-count differs from the detected odor pulses). Usage is in its docstring.
+fingerprint; accepts `Episode_0000.h5` or an explicit episode file such as
+`SyncData002/Episode_0000.h5_001`; refuses an olf config whose trial count
+differs from the detected odor pulses; `--lenient-counts` for movies cut off
+at `stimulusMaxFrames`). Usage is in its docstring.
 
 **Repair, when counts don't match:** hand-run cells of
 `rye2p/fix_frame_times.py`'s `__main__` block, or

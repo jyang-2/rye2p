@@ -24,6 +24,8 @@ and verified by fingerprint before anything is saved::
         --acq 1/stack \\
         --acq 2/saline:SyncData001:20261206_114834_stimuli_.yaml
 
+``THORSYNC`` may be ``SyncDataNNN/<episode file>`` to pick a specific episode.
+
 Run with the env that has utils2p/h5py (conda ``twoppp311``).
 """
 
@@ -51,6 +53,11 @@ def repo_commit():
 
 
 def find_episode(thorsync_folder):
+    """Episode file in a ThorSync folder. ``thorsync_folder`` may also name
+    the file itself (``SyncData002/Episode_0000.h5_001``) — ThorSync writes
+    such suffixed files when a run is restarted inside one folder."""
+    if thorsync_folder.is_file():
+        return thorsync_folder
     for name in EPISODE_NAMES:
         if thorsync_folder.joinpath(name).is_file():
             return thorsync_folder.joinpath(name)
@@ -111,6 +118,11 @@ def save_stim_tables(olf_config_file, proc_mov_dir, n_olf_pulses):
     from rye2p.olf_configs import parse_olf_config_file
 
     df_pins2odors, df_stim = parse_olf_config_file(olf_config_file)
+    # odors without an ``abbrev`` (e.g. CO2) would get stim "nan": use the name
+    for df in (df_pins2odors, df_stim):
+        if "abbrev" in df and df["abbrev"].isna().any():
+            df["abbrev"] = df["abbrev"].fillna(df["name"])
+            df["stim"] = df["abbrev"] + " @ " + df["log10_conc"].astype(str)
     if len(df_stim) != n_olf_pulses:
         raise ValueError(
                 f"{olf_config_file.name} has {len(df_stim)} trials but "
@@ -122,7 +134,8 @@ def save_stim_tables(olf_config_file, proc_mov_dir, n_olf_pulses):
     return df_stim
 
 
-def process_acq(acq, raw_day, proc_root, olf_config_dir, microscope, overwrite):
+def process_acq(acq, raw_day, proc_root, olf_config_dir, microscope, overwrite,
+                lenient_counts=False):
     from rye2p.pathguard import guard_write_dir
     from rye2p.pipeline.preprocess import preprocess_thorimage, validate_thorimage_folder
     from rye2p.thorsync.lines import sample_rate_from_xml
@@ -148,9 +161,35 @@ def process_acq(acq, raw_day, proc_root, olf_config_dir, microscope, overwrite):
 
     timestamps = None
     if h5_file is not None:
-        # strict: raises on pairing-fingerprint or frame-count mismatch
+        # strict: raises on pairing-fingerprint or frame-count mismatch.
+        # lenient_counts is for movies ThorImage cut off at stimulusMaxFrames
+        # (xml ``frames`` is then not a whole number of volumes): the pairing
+        # fingerprint is still enforced, and the times must still match the
+        # saved movie exactly (checked against the .raw size below).
+        from rye2p.thorimage.settings import FunctionalImagingSettings
+        from rye2p.thorsync.timestamps import validate_pairing
+        from rye2p.thorsync.lines import load_sync_lines
+
+        settings = FunctionalImagingSettings.from_xml(raw_mov_dir / "Experiment.xml")
+        if lenient_counts:
+            fs_ = sample_rate_from_xml(h5_file.with_name("ThorRealTimeDataSettings.xml"))
+            validate_pairing(
+                    load_sync_lines(h5_file, ["frame_counter"],
+                                    microscope=microscope)["frame_counter"],
+                    fs_, settings, strict=True)
         timestamps = extract_timestamps_from_files(
-                h5_file, raw_mov_dir / "Experiment.xml", microscope=microscope)
+                h5_file, raw_mov_dir / "Experiment.xml", microscope=microscope,
+                strict=not lenient_counts, check_pairing=not lenient_counts)
+        import xml.etree.ElementTree as ET
+        lsm = ET.parse(raw_mov_dir / "Experiment.xml").getroot().find("LSM").attrib
+        raw_frames = raw_file.stat().st_size / (int(lsm["pixelX"]) * int(lsm["pixelY"]) * 2)
+        if (timestamps["frame_times"].size != raw_frames
+                or timestamps["stack_times"].size != settings.n_timepoints):
+            raise ValueError(
+                    f"timestamps don't match the saved movie: "
+                    f"{timestamps['frame_times'].size} frame times vs {raw_frames} "
+                    f"raw frames; {timestamps['stack_times'].size} stack times vs "
+                    f"{settings.n_timepoints} timepoints")
         print("timestamps ok:",
               {k: int(np.size(v)) for k, v in timestamps.items()
                if not isinstance(v, list)})
@@ -158,7 +197,8 @@ def process_acq(acq, raw_day, proc_root, olf_config_dir, microscope, overwrite):
     tiff_file = proc_mov_dir / raw_file.with_suffix(".tif").name
     have_movie = tiff_file.is_file() and proc_mov_dir.joinpath("stk").is_dir()
     preprocess_thorimage(
-            raw_mov_dir, proc_mov_dir, thorsync_name=acq["thorsync"],
+            raw_mov_dir, proc_mov_dir,
+            thorsync_name=acq["thorsync"].split("/")[0] if acq["thorsync"] else None,
             save_single_tiff=overwrite or not have_movie,
             save_tiff_sequence=overwrite or not have_movie)
 
@@ -174,6 +214,7 @@ def process_acq(acq, raw_day, proc_root, olf_config_dir, microscope, overwrite):
                 microscope=microscope,
                 sample_rate_hz=fs,
                 olf_config=acq["olf_config"],
+                lenient_counts=lenient_counts,
         )
         np.save(proc_mov_dir / "timestamps.npy", timestamps)
         save_sync_lines_qc(h5_file, fs, microscope, proc_mov_dir, timestamps)
@@ -195,11 +236,14 @@ def main():
                    help="FLY/THORIMAGE[:THORSYNC[:OLF_CONFIG]] (repeatable)")
     p.add_argument("--overwrite", action="store_true",
                    help="re-convert movies that already have a tiff + stk/")
+    p.add_argument("--lenient-counts", action="store_true",
+                   help="tolerate an Experiment.xml frame count that is not a "
+                        "whole number of volumes (movie cut at stimulusMaxFrames)")
     args = p.parse_args()
 
     for acq in args.acq:
         process_acq(acq, args.raw_day, args.proc_root, args.olf_config_dir,
-                    args.microscope, args.overwrite)
+                    args.microscope, args.overwrite, args.lenient_counts)
     print("\ndone.")
 
 
