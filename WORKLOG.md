@@ -91,9 +91,9 @@ Fresh sessions are cheap — this file is the handoff.
   processed (pipeline needs a `.raw`).
 - **Ruoyi runs it herself on HAL (lab workstation, Linux + conda):** install
   path prepared + tested here 2026-12-17 (`environment.yml`, README
-  "Install", `numpy<2` pin — known issue #26). **Next action for this
-  thread:** push `cleanup` (her script exists only locally until then), then
-  on HAL: clone → the 4 README install commands → known-answer check
+  "Install", `numpy<2` pin — known issue #26). `cleanup` pushed 2026-12-17
+  (through `299219c`), so she can clone it. **Next action for this
+  thread:** on HAL: `git clone -b cleanup` → the 4 README install commands → known-answer check
   (reprocess `2026-12-07` `1/stack` to a scratch `--proc-root`, compare with
   the copy in her `processed_data`). Nothing was tested on HAL itself.
 - **Order agreed 2026-12-17 (user felt overloaded):** 1) close out Ruoyi,
