@@ -23,7 +23,8 @@ Fresh sessions are cheap — this file is the handoff.
 
 ## NOW
 
-- **Active work (this session):** legacy-timestamps sweep + re-extraction
+- **No session is actively claiming work right now.**
+- **Legacy-timestamps sweep + re-extraction (done 2026-11-25):**
   (`cleanup` branch). **Sweep done** (read-only; results in
   `audits/2026-11-24-timestamps-sweep/`): of 150 primary movies, 86
   legacy-shifted (#22), 17 hand-rescued (#24), 38 already correct; pairing
@@ -91,6 +92,15 @@ Fresh sessions are cheap — this file is the handoff.
 - **Parallel sessions:** before starting a second simultaneous session, claim a
   line here (branch + worktree path), e.g.
   `- session B: branch fix-timing, worktree ../rye2p-timing`.
+
+## 2026-12-17 — Record-keeping session: pushed `cleanup` through 1617522
+
+**Done**
+- Pushed the 9 step-2/sweep/re-extraction commits (`bed8cbb..1617522`) to
+  GitHub; all of that work is now backed up. (The Ruoyi `process_day.py`
+  commits below landed afterwards in the parallel session — push them too.)
+- Cleaned the stale "(this session)" claim out of the NOW block; no session
+  is claiming active work.
 
 ## 2026-12-17 — Processed Ruoyi's 2026-12-11 and 2026-12-15 (ruoyi_kc_xmbc1)
 
