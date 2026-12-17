@@ -1,0 +1,19 @@
+# Base environment for rye2p (Linux + conda). Tested 2026-12-17.
+# utils2p has no wheels and builds a C extension, so numpy<2 and a compiler
+# must exist BEFORE it is installed -- see "Install" in README.md:
+#
+#   conda env create -f environment.yml
+#   conda activate rye2p
+#   pip install --no-build-isolation utils2p
+#   pip install -e .
+name: rye2p
+channels:
+  - conda-forge
+  - nodefaults     # conda-forge only: this is what was tested (and it solves faster)
+dependencies:
+  - python=3.11
+  - numpy<2
+  - c-compiler
+  - pip
+  - setuptools
+  - wheel

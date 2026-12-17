@@ -181,3 +181,22 @@ its saved outputs; the legacy extraction was reproduced **bit-exactly** from
     disk). The promoted `rye2p/pipeline/preprocess.py` fixes (a) and (b); (c)
     is kept but documented in the docstring. Single-channel-only remains an
     open limitation (`stack, = load_raw(...)`).
+
+
+## Found by the fresh-install test (2026-12-17)
+
+26. **A plain `pip install` of rye2p fails in a fresh environment.** `utils2p`
+    is sdist-only on PyPI and its `setup.py` imports numpy, so pip's isolated
+    build dies ("Numpy has to be installed in order to install utils2p");
+    with numpy 2.x its bundled `tifffile.c` does not compile
+    (`PyArray_Descr.elsize`). If numpy is upgraded to 2.x *after* utils2p was
+    built, the C extension is silently skipped at import (slow pure-python
+    fallback; outputs were still pixel-identical). **Mitigated, not fixed:**
+    `pyproject.toml` now pins `numpy<2`, and `environment.yml` + the README
+    "Install" section give the working order (conda env with a compiler →
+    `pip install --no-build-isolation utils2p` → `pip install -e .`).
+    Verified on Linux/conda, Python 3.11: resolves to utils2p 1.0.1 (this
+    machine runs 0.1.0), pandas 3.0, scipy 1.17, and reproduces delivered
+    outputs exactly (timestamps, pixels, stimulus tables). Untested: Python
+    3.12, Windows, macOS. *Real fix: the `utils2p` strategy decision in
+    roadmap step 4.*

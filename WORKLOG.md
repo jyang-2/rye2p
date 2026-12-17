@@ -89,9 +89,51 @@ Fresh sessions are cheap — this file is the handoff.
   blank (pairing/olf config inferred); `2026-12-11/1/saline_left` is a
   truncated movie (7 of 51 trials); anatomy tif-sequence z-stacks are not
   processed (pipeline needs a `.raw`).
+- **Ruoyi runs it herself on HAL (lab workstation, Linux + conda):** install
+  path prepared + tested here 2026-12-17 (`environment.yml`, README
+  "Install", `numpy<2` pin — known issue #26). **Next action for this
+  thread:** push `cleanup` (her script exists only locally until then), then
+  on HAL: clone → the 4 README install commands → known-answer check
+  (reprocess `2026-12-07` `1/stack` to a scratch `--proc-root`, compare with
+  the copy in her `processed_data`). Nothing was tested on HAL itself.
+- **Order agreed 2026-12-17 (user felt overloaded):** 1) close out Ruoyi,
+  2) move xRSA onto `timestamps_reextracted.npy` (xRSA has no `rye2p`
+  import — the two only meet through files on disk), 3) rye2p roadmap
+  step 3 items as gap-filler, one per session. Audits of other projects are
+  parked until xRSA needs that project's data.
 - **Parallel sessions:** before starting a second simultaneous session, claim a
   line here (branch + worktree path), e.g.
   `- session B: branch fix-timing, worktree ../rye2p-timing`.
+
+## 2026-12-17 (later) — Install path for Ruoyi on HAL; fresh-env test
+
+**Done**
+- Tested a clean install (throwaway envs in the session scratchpad, from an
+  export of the tree): plain `pip install` **fails** on `utils2p` (sdist-only,
+  `setup.py` imports numpy; `tifffile.c` won't compile against numpy 2) →
+  known issue #26.
+- `pyproject.toml`: `numpy<2`. New `environment.yml` (conda-forge only:
+  python 3.11, numpy<2, `c-compiler`, pip/setuptools/wheel). README: "Install"
+  section with the 4 commands; the old Setup block (pointed at a
+  `~/git/utils2p` checkout) became "Developer setup (tests + docs only)".
+- Known-answer check from the conda env: `2026-12-07/1/stack` and
+  `2026-12-11/1/saline_left` reproduce the delivered outputs exactly
+  (pixels, settings, timestamps, stimulus tables). Resolved versions: utils2p
+  1.0.1 (this machine: 0.1.0), pandas 3.0, scipy 1.17, numpy 1.26.
+
+**Why**
+- Ruoyi will process her own data on HAL, so `twoppp311` here is no help.
+
+**Decisions**
+- Mitigate, don't fix: the real fix is the `utils2p` strategy (roadmap
+  step 4). The pin just records what already had to be true.
+- `nodefaults` in `environment.yml`: without it conda also searches the
+  default channels and the solve ran >10 min here.
+
+**Open questions**
+- HAL: gcc not needed (conda supplies it), but RAM (~2× the largest movie,
+  not measured), PyPI/GitHub access and her data mount path are unverified.
+- Python 3.12, Windows, macOS untested.
 
 ## 2026-12-17 — Record-keeping session: pushed `cleanup` through 1617522
 

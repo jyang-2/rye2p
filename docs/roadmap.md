@@ -149,3 +149,9 @@ deleted (it stays recoverable in git history).
   tests on synthetic counter/TTL traces + the `data/haoru` example
   (39 → 73 tests). ⚠️ Files written before the fix still carry the old bugs
   (#22/#24) — re-extraction is a follow-up.
+- ✅ **Step 4, first slice — fresh-env install** (2026-12-17): a clean
+  `pip install` was tested and fails on `utils2p` (#26); `numpy<2` pinned in
+  `pyproject.toml`, `environment.yml` + README "Install" give the working
+  conda recipe, verified end-to-end against delivered outputs. The rest of
+  step 4 (pydantic/fuzzywuzzy/pendulum, numpy 2, the `utils2p` decision) is
+  still open.

@@ -13,6 +13,7 @@ stimulus on/off times, and microscope trigger times.
 | I want to… | Go to |
 |---|---|
 | **Process a new imaging day** (raw → tiff) | [`notebooks/pipeline_demo.ipynb`](notebooks/pipeline_demo.ipynb) · [tutorial](docs/tutorials/convert-raw.md) |
+| **Process a whole day from the command line** (movies + timestamps + stimulus tables) | [`scripts/for_ruoyi/process_day.py`](scripts/for_ruoyi/process_day.py) (usage in its docstring) |
 | **Extract timestamps** from ThorSync | [`notebooks/thorsync_lines_demo.ipynb`](notebooks/thorsync_lines_demo.ipynb) · [tutorial](docs/tutorials/extract-timestamps.md) |
 | **Per-plane timestamps for volumetric analysis** | [`rye2p/thorsync/timestamps.py`](rye2p/thorsync/timestamps.py) · [tutorial](docs/tutorials/per-plane-timestamps.md) |
 | Understand frame vs. stack vs. plane times | [docs/timestamps.md](docs/timestamps.md) |
@@ -43,11 +44,36 @@ vs. the current notebook-driven path). The notebook path is the one in active
 use; unification is in progress on the `cleanup` branch — see the
 [roadmap](docs/roadmap.md).
 
-## Setup
+## Install
+
+Tested on Linux with conda (2026-12-17). A plain `pip install` of rye2p
+**fails**: `utils2p` has no wheels and builds a C extension, so numpy `<2` and
+a compiler must already be present when it is installed
+([known issue #26](docs/known-issues.md)). From a clone of this repo:
+
+```bash
+conda env create -f environment.yml        # python 3.11, numpy<2, C compiler
+conda activate rye2p
+pip install --no-build-isolation utils2p
+pip install -e .
+```
+
+Check the install and process a day folder (paths are arguments; outputs are
+refused inside a raw-data folder):
+
+```bash
+python -c "import rye2p, utils2p; print('ok')"
+python scripts/for_ruoyi/process_day.py --help
+```
+
+## Developer setup (tests + docs only)
+
+The repo `.venv` holds only numpy, pytest and the mkdocs tooling — the tests
+load modules by file path and do not need `utils2p` or imaging data.
 
 ```bash
 python -m venv .venv
-.venv/bin/pip install -e ".[dev,docs]"   # needs utils2p (editable checkout at ~/git/utils2p)
+.venv/bin/pip install numpy pytest mkdocs-material "mkdocstrings[python]" "pymdown-extensions<12"
 git config core.hooksPath .githooks      # enables the docs-reminder pre-commit hook
 ```
 
@@ -73,4 +99,5 @@ rye2p/data/microscopes/  per-rig ThorSync line-name maps (package data)
 data/haoru/          small committed worked example (timestamps.npy, df_stim.csv, F.tsv)
 tests/               pytest suite
 docs/ + mkdocs.yml   documentation site sources
+environment.yml      conda base env for a fresh install (see Install)
 ```

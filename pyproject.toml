@@ -10,7 +10,9 @@ authors = [{ name = "remy", email = "jyang2@caltech.edu" }]
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
-    "numpy",
+    # utils2p's bundled tifffile.c does not compile against numpy 2
+    # (known issue #26); lift together with the utils2p decision (roadmap step 4)
+    "numpy<2",
     "h5py",
     "utils2p",
     "scipy",
